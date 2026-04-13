@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+:root {
+  --bg:        #0d1117;
+  --surface:   #161b22;
+  --surface-2: #1c2430;
+  --border:    #30363d;
+  --border-hi: #484f58;
+  --text-hi:   #e6edf3;
+  --text-mid:  #8b949e;
+  --text-lo:   #6e7681;
+  --ab:        #7dd3b0;
+  --ac:        #79c0ff;
+  --as:        #d2a8ff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  background: var(--bg);
+  color: var(--text-hi);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-size: 15px;
+  line-height: 1.6;
+  scroll-behavior: smooth;
+}
+
+body { min-height: 100vh; }
+
+::selection { background: rgba(125,211,176,0.2); }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-hi); border-radius: 3px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes dash-flow {
+  to { stroke-dashoffset: -24; }
+}
+@keyframes node-activate {
+  0%,100% { opacity: 0.45; }
+  50%      { opacity: 1; }
+}
+@keyframes arrow-draw {
+  from { stroke-dashoffset: 120; }
+  to   { stroke-dashoffset: 0; }
+}
+@keyframes pulse-dot {
+  0%,100% { r: 4; opacity: 1; }
+  50%      { r: 7; opacity: 0.6; }
+}
+
+.fade-up { animation: fadeUp 0.5s cubic-bezier(0.16,1,0.3,1) both; }
