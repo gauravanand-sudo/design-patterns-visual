@@ -132,7 +132,7 @@ export default async function PatternPage({ params }: { params: Promise<{ id: st
             fontFamily: "'JetBrains Mono', 'Fira Code', ui-monospace, monospace",
             whiteSpace: 'pre',
           }}>
-            <code dangerouslySetInnerHTML={{ __html: highlight(pattern.cpp) }} />
+            <code>{pattern.cpp}</code>
           </pre>
         </div>
       </div>
@@ -163,15 +163,3 @@ export default async function PatternPage({ params }: { params: Promise<{ id: st
   )
 }
 
-/* minimal token coloring — no external deps */
-function highlight(code: string): string {
-  return code
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-    .replace(/(\/\/[^\n]*)/g, '<span style="color:#8b949e">$1</span>')
-    .replace(/\b(struct|class|virtual|override|public|private|void|int|bool|auto|const|static|explicit|return|new|delete|using|typename|template|namespace|include|nullptr|true|false|default)\b/g,
-      '<span style="color:#ff7b72">$1</span>')
-    .replace(/(std|size_t|uint64_t|string_view|string|unique_ptr|vector|stack|atomic|mutex|lock_guard|span|function)(?=::|\b)/g,
-      '<span style="color:#79c0ff">$1</span>')
-    .replace(/"([^"]*)"/g, '<span style="color:#a5d6ff">"$1"</span>')
-    .replace(/\b(\d+)\b/g, '<span style="color:#f2cc60">$1</span>')
-}
